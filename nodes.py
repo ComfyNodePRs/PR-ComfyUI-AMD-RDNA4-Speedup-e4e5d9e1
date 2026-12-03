@@ -120,7 +120,7 @@ class Gfx12LinearFix:
         m = model.clone()
         n = patch(m)
         log.info("gfx12 linear fix: %d layers patched", n)
-        return (m,)
+        return (m if n else model,)
 
 
 def _apply_on_load(patcher):

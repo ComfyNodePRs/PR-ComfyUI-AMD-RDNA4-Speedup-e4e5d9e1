@@ -18,14 +18,14 @@ GEMM throughput, M = 8192 tokens, N = 2048 outputs, bf16 (TFLOPS):
 | 12288 | 33.2 | 59.9 |
 | 16384 | 24.9 | 56.5 |
 
-Anima (Cosmos-Predict2 2B DiT, whose MLP down-projections are 8192 → 2048), sampling time:
+Anima (Cosmos-Predict2 2B DiT, whose MLP down-projections are 8192 → 2048), 1024×1024, median sampling time over 3 runs:
 
-| | 1024×1024 | 1152×1536 |
-|---|---:|---:|
-| 30 steps, euler, CFG 4 | 30.5 → 25.9 s | 59.1 → 50.1 s |
-| 25 steps, euler_ancestral, CFG 4, one LoRA | 25.7 → 21.6 s | 49.4 → 41.9 s |
+| | without | with | speedup |
+|---|---:|---:|---:|
+| 25 steps, euler_ancestral, CFG 4, one LoRA (4 prompts) | 25.3 s | 21.7 s | 1.16–1.19× |
+| 30 steps, euler, CFG 4, no LoRA | 30.2 s | 26.0 s | 1.16× |
 
-48 of 48 test images were bit-identical with and without the node, with and without a LoRA.
+Every image was bit-identical with and without the node. At 1152×1536 an earlier version of the same code gave the same 1.17×.
 
 Other architectures with such layers (Flux and Qwen-Image MLPs have in_features 12288, for example) should benefit, but I have only measured Anima end to end.
 
@@ -50,7 +50,7 @@ To patch every model without editing workflows, start ComfyUI with `GFX12_LINEAR
 
 - Every `Linear` in the diffusion model whose `in_features` is a multiple of 4096 gets its `forward` replaced through `ModelPatcher.add_object_patch`. The module tree, parameter names and state dict do not change, and unloading the model restores the original `forward`.
 - The weight is obtained through ComfyUI's own cast path, so LoRAs, weight casts and offloading behave as before.
-- `W.T` buffers are allocated before sampling starts and freed when the model is unpatched. They cost VRAM equal to the patched weights: about 0.9 GiB for Anima's 28 layers in bf16.
+- `W.T` buffers are allocated before sampling starts and freed when the model is unpatched. They cost VRAM equal to the patched weights: 944 MiB for Anima's 34 layers in bf16 (the 28 MLP down-projections and 6 small layers in its text adapter).
 - If a layer's weight changes on every call (a LoRA applied on the fly, for example), the cached copy is useless; after two misses in a row that layer goes back to `F.linear` and a warning is logged once.
 - Not patched: quantized weights (fp8, int8, GGUF and other tensor subclasses), layers with their own `forward`, training (autograd), and text encoders and VAEs.
 
