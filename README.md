@@ -18,14 +18,14 @@ GEMM throughput, M = 8192 tokens, N = 2048 outputs, bf16 (TFLOPS):
 | 12288 | 33.2 | 59.9 |
 | 16384 | 24.9 | 56.5 |
 
-Anima (Cosmos-Predict2 2B DiT, whose MLP down-projections are 8192 → 2048), 1024×1024, median sampling time over 3 runs:
+Anima (Cosmos-Predict2 2B DiT, whose MLP down-projections are 8192 → 2048), 1024×1024, mean sampling time over 2 runs:
 
 | | without | with | speedup |
 |---|---:|---:|---:|
-| 25 steps, euler_ancestral, CFG 4, one LoRA (4 prompts) | 25.3 s | 21.7 s | 1.16–1.19× |
-| 30 steps, euler, CFG 4, no LoRA | 30.2 s | 26.0 s | 1.16× |
+| 25 steps, euler_ancestral, CFG 4, one LoRA (4 prompts) | 25.3–26.2 s | 21.7–22.0 s | 1.15–1.20× |
+| 30 steps, euler, CFG 4, no LoRA | 30.2 s | 26.2 s | 1.15× |
 
-Every image was bit-identical with and without the node. At 1152×1536 an earlier version of the same code gave the same 1.17×.
+Every image was bit-identical with and without the node. On SDXL, which has no such layers, the node changes nothing. At 1152×1536 an earlier version of the same code gave the same 1.17×.
 
 Other architectures with such layers (Flux and Qwen-Image MLPs have in_features 12288, for example) should benefit, but I have only measured Anima end to end.
 
