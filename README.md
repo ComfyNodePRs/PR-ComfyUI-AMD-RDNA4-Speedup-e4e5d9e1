@@ -1,4 +1,4 @@
-# ComfyUI-gfx12-LinearFix
+# ComfyUI-AMD-RDNA4-Speedup
 
 On AMD RDNA 4 GPUs (gfx12) under ROCm, hipBLASLt runs the bf16/fp16 GEMM behind `nn.Linear` at about half speed when `in_features` is a multiple of 4096. This node computes those layers as `x @ W.T` with a cached contiguous copy of `W.T`, which takes a different GEMM path that runs at full speed. The output is bit-identical.
 
@@ -35,7 +35,7 @@ From ComfyUI-Manager, search for **AMD RDNA 4 Speedup**, or with comfy-cli: `com
 
 ```
 cd ComfyUI/custom_nodes
-git clone https://github.com/Mexes-GM/ComfyUI-gfx12-LinearFix
+git clone https://github.com/Mexes-GM/ComfyUI-AMD-RDNA4-Speedup
 ```
 
 No extra dependencies.
