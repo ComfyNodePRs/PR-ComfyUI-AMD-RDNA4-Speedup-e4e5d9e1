@@ -1,0 +1,18 @@
+[project]
+name = "comfyui-gfx12-linearfix"
+description = "Restores full GEMM speed for Linear layers with in_features a multiple of 4096 on AMD RDNA 4 (gfx12) under ROCm. Same output bits."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Mexes-GM/ComfyUI-gfx12-LinearFix"
+
+[tool.comfy]
+PublisherId = ""
+DisplayName = "ComfyUI-gfx12-LinearFix"
+Icon = ""
+
+[tool.pytest.ini_options]
+addopts = "--import-mode=importlib"
+testpaths = ["tests"]
