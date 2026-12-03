@@ -16,7 +16,7 @@ Repository = "https://github.com/Mexes-GM/ComfyUI-AMD-RDNA4-Speedup"
 "Bug Tracker" = "https://github.com/Mexes-GM/ComfyUI-AMD-RDNA4-Speedup/issues"
 
 [tool.comfy]
-PublisherId = ""
+PublisherId = "mexes"
 DisplayName = "AMD RDNA 4 Speedup"
 Icon = ""
 
