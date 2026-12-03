@@ -31,6 +31,8 @@ Other architectures with such layers (Flux and Qwen-Image MLPs have in_features 
 
 ## Install
 
+From ComfyUI-Manager, search for **gfx12 Linear Fix**, or with comfy-cli: `comfy node install gfx12-linearfix`. Manually:
+
 ```
 cd ComfyUI/custom_nodes
 git clone https://github.com/Mexes-GM/ComfyUI-gfx12-LinearFix
