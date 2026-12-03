@@ -1,5 +1,5 @@
 [project]
-name = "gfx12-linearfix"
+name = "amd-rdna4-speedup"
 description = "Restores full GEMM speed for Linear layers with in_features a multiple of 4096 on AMD RDNA 4 (gfx12) under ROCm. Same output bits."
 version = "0.1.0"
 license = { file = "LICENSE" }
@@ -17,7 +17,7 @@ Repository = "https://github.com/Mexes-GM/ComfyUI-gfx12-LinearFix"
 
 [tool.comfy]
 PublisherId = ""
-DisplayName = "gfx12 Linear Fix (RDNA 4)"
+DisplayName = "AMD RDNA 4 Speedup"
 Icon = ""
 
 [tool.pytest.ini_options]

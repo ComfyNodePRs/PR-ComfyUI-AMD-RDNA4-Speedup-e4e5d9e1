@@ -31,7 +31,7 @@ Other architectures with such layers (Flux and Qwen-Image MLPs have in_features 
 
 ## Install
 
-From ComfyUI-Manager, search for **gfx12 Linear Fix**, or with comfy-cli: `comfy node install gfx12-linearfix`. Manually:
+From ComfyUI-Manager, search for **AMD RDNA 4 Speedup**, or with comfy-cli: `comfy node install amd-rdna4-speedup`. Manually:
 
 ```
 cd ComfyUI/custom_nodes
